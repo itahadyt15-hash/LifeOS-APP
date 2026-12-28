@@ -1,0 +1,161 @@
+{
+  "entities": {
+    "TaskItem": {
+      "title": "TaskItem",
+      "description": "An actionable personal or academic task tracked by LifeOS.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "title": { "type": "string", "description": "Task title (1..160 chars)." },
+        "subject": { "type": "string", "description": "Optional subject or project category." },
+        "details": { "type": "string", "description": "Detailed task instructions or notes." },
+        "priority": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH"] },
+        "status": { "type": "string", "enum": ["TODO", "IN_PROGRESS", "DONE"] },
+        "dueDateLabel": { "type": "string", "description": "Human-readable or ISO due date." },
+        "sourceLabel": { "type": "string", "description": "Source message, document, or manual entry reference." },
+        "suggestedPlan": { "type": "string", "description": "Optional AI-suggested step-by-step work plan." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be written with FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Must be written with FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "title", "priority", "status", "createdAt", "updatedAt"]
+    },
+    "InboxItem": {
+      "title": "InboxItem",
+      "description": "A triaged incoming message or notification with classification reasoning.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "sender": { "type": "string" },
+        "senderAddress": { "type": "string" },
+        "subject": { "type": "string" },
+        "preview": { "type": "string" },
+        "category": { "type": "string", "enum": ["IMPORTANT", "TASK", "APPOINTMENT", "DOCUMENT", "NOTIFICATION", "PROMOTION", "SPAM", "SUSPICIOUS", "ARCHIVED"] },
+        "riskLevel": { "type": "string", "enum": ["VERIFIED", "UNVERIFIED", "SUSPICIOUS", "HIGH_RISK"] },
+        "reason": { "type": "string" },
+        "source": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be written with FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Must be written with FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "sender", "subject", "category", "riskLevel", "read", "createdAt", "updatedAt"]
+    },
+    "CalendarEventItem": {
+      "title": "CalendarEventItem",
+      "description": "A scheduled event, deadline, or reminder in LifeOS Calendar Intelligence.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "dateIso": { "type": "string" },
+        "timeLabel": { "type": "string" },
+        "location": { "type": "string" },
+        "notes": { "type": "string" },
+        "category": { "type": "string", "enum": ["MEETING", "DEADLINE", "STUDY", "PERSONAL", "REMINDER"] },
+        "linkedTaskId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be written with FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Must be written with FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "title", "dateIso", "category", "createdAt", "updatedAt"]
+    },
+    "SecurityScanItem": {
+      "title": "SecurityScanItem",
+      "description": "Anti-phishing and scam analysis record separating identity verification and content analysis.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "sourceText": { "type": "string" },
+        "sender": { "type": "string" },
+        "senderAddress": { "type": "string" },
+        "url": { "type": "string" },
+        "riskLevel": { "type": "string", "enum": ["VERIFIED", "UNVERIFIED", "SUSPICIOUS", "HIGH_RISK"] },
+        "confidenceScore": { "type": "integer" },
+        "identitySummary": { "type": "string" },
+        "contentSummary": { "type": "string" },
+        "indicators": { "type": "array" },
+        "userFeedback": { "type": "string", "enum": ["NONE", "CORRECT", "FALSE_POSITIVE", "CONFIRMED_THREAT"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be written with FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Must be written with FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "sourceText", "riskLevel", "confidenceScore", "userFeedback", "createdAt", "updatedAt"]
+    },
+    "DocumentItem": {
+      "title": "DocumentItem",
+      "description": "Saved document or assignment note with AI summary, outline, and key learning points.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "subject": { "type": "string" },
+        "content": { "type": "string" },
+        "summary": { "type": "string" },
+        "outline": { "type": "array" },
+        "keyPoints": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be written with FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Must be written with FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "title", "content", "createdAt", "updatedAt"]
+    },
+    "AssistantMessageItem": {
+      "title": "AssistantMessageItem",
+      "description": "Persistent conversation message with the LifeOS AI Assistant.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "model"] },
+        "text": { "type": "string" },
+        "toolActionSummary": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be written with FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Must be written with FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "role", "text", "createdAt", "updatedAt"]
+    },
+    "UserPreferencesItem": {
+      "title": "UserPreferencesItem",
+      "description": "User privacy, theme, RTL language, and AI preference controls.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "darkMode": { "type": "boolean" },
+        "useHebrewRtl": { "type": "boolean" },
+        "languageCode": { "type": "string", "enum": ["en", "zh", "hi", "es", "fr", "ar", "bn", "pt", "ru", "ur", "he", "de", "ja"], "description": "Selected ISO language code (optional for legacy docs)." },
+        "reducedMotion": { "type": "boolean" },
+        "localFirstOnly": { "type": "boolean" },
+        "allowCloudAiFallback": { "type": "boolean" },
+        "interests": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be written with FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Must be written with FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "darkMode", "useHebrewRtl", "reducedMotion", "localFirstOnly", "allowCloudAiFallback", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "TaskItem" },
+      "description": "Per-user intelligent tasks."
+    },
+    "/users/{userId}/inbox/{itemId}": {
+      "schema": { "$ref": "InboxItem" },
+      "description": "Per-user triaged inbox messages and notifications."
+    },
+    "/users/{userId}/events/{eventId}": {
+      "schema": { "$ref": "CalendarEventItem" },
+      "description": "Per-user calendar events, deadlines, and reminders."
+    },
+    "/users/{userId}/security_scans/{scanId}": {
+      "schema": { "$ref": "SecurityScanItem" },
+      "description": "Per-user anti-phishing and link inspection records."
+    },
+    "/users/{userId}/documents/{docId}": {
+      "schema": { "$ref": "DocumentItem" },
+      "description": "Per-user documents and educational study notes."
+    },
+    "/users/{userId}/messages/{messageId}": {
+      "schema": { "$ref": "AssistantMessageItem" },
+      "description": "Per-user AI assistant conversation messages."
+    },
+    "/users/{userId}/preferences/{prefId}": {
+      "schema": { "$ref": "UserPreferencesItem" },
+      "description": "Per-user privacy, theme, language, and AI preferences."
+    }
+  }
+}

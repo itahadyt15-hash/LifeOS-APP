@@ -1,0 +1,6 @@
+{
+  "name": "LifeOS",
+  "description": "AI-powered personal operating system for intelligent tasks, inbox triage, anti-phishing security, calendar, and learning.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">LifeOS</string>
+    <string name="notification_listener_label">LifeOS Intelligence Listener</string>
+    <string name="cd_lifeos_logo">LifeOS intelligence emblem</string>
+    <string name="cd_hero_art">LifeOS orbital intelligence illustration</string>
+    <string name="cd_security_art">LifeOS crystalline security shield</string>
+    <string name="cd_assistant_orb">LifeOS AI assistant prism orb</string>
+</resources>

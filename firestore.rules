@@ -1,0 +1,248 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Shared security helpers
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidTimestamp(val) {
+      return val is timestamp && val <= request.time;
+    }
+
+    function isOptionalString(data, field, maxLen) {
+      return !(field in data) || (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    function isBoundedStringList(data, field, maxItems) {
+      return !(field in data) || (
+        data[field] is list &&
+        data[field].size() <= maxItems &&
+        (data[field].size() == 0 || data[field][0] is string)
+      );
+    }
+
+    // Entity validation helpers
+    function isValidTask(data, userId) {
+      return data.userId == userId &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+        data.priority in ['LOW', 'MEDIUM', 'HIGH'] &&
+        data.status in ['TODO', 'IN_PROGRESS', 'DONE'] &&
+        isOptionalString(data, 'subject', 80) &&
+        isOptionalString(data, 'details', 2000) &&
+        isOptionalString(data, 'dueDateLabel', 80) &&
+        isOptionalString(data, 'sourceLabel', 120) &&
+        isOptionalString(data, 'suggestedPlan', 1500);
+    }
+
+    function isValidInboxItem(data, userId) {
+      return data.userId == userId &&
+        data.sender is string && data.sender.size() >= 1 && data.sender.size() <= 120 &&
+        data.subject is string && data.subject.size() >= 1 && data.subject.size() <= 180 &&
+        data.category in ['IMPORTANT', 'TASK', 'APPOINTMENT', 'DOCUMENT', 'NOTIFICATION', 'PROMOTION', 'SPAM', 'SUSPICIOUS', 'ARCHIVED'] &&
+        data.riskLevel in ['VERIFIED', 'UNVERIFIED', 'SUSPICIOUS', 'HIGH_RISK'] &&
+        data.read is bool &&
+        isOptionalString(data, 'senderAddress', 200) &&
+        isOptionalString(data, 'preview', 2000) &&
+        isOptionalString(data, 'reason', 500) &&
+        isOptionalString(data, 'source', 80);
+    }
+
+    function isValidCalendarEvent(data, userId) {
+      return data.userId == userId &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+        data.dateIso is string && data.dateIso.size() >= 1 && data.dateIso.size() <= 20 &&
+        data.category in ['MEETING', 'DEADLINE', 'STUDY', 'PERSONAL', 'REMINDER'] &&
+        isOptionalString(data, 'timeLabel', 60) &&
+        isOptionalString(data, 'location', 180) &&
+        isOptionalString(data, 'notes', 1500) &&
+        isOptionalString(data, 'linkedTaskId', 128);
+    }
+
+    function isValidSecurityScan(data, userId) {
+      return data.userId == userId &&
+        data.sourceText is string && data.sourceText.size() >= 1 && data.sourceText.size() <= 4000 &&
+        data.riskLevel in ['VERIFIED', 'UNVERIFIED', 'SUSPICIOUS', 'HIGH_RISK'] &&
+        data.confidenceScore is int && data.confidenceScore >= 0 && data.confidenceScore <= 100 &&
+        data.userFeedback in ['NONE', 'CORRECT', 'FALSE_POSITIVE', 'CONFIRMED_THREAT'] &&
+        isOptionalString(data, 'sender', 160) &&
+        isOptionalString(data, 'senderAddress', 240) &&
+        isOptionalString(data, 'url', 1000) &&
+        isOptionalString(data, 'identitySummary', 800) &&
+        isOptionalString(data, 'contentSummary', 1000) &&
+        isBoundedStringList(data, 'indicators', 12);
+    }
+
+    function isValidDocument(data, userId) {
+      return data.userId == userId &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 180 &&
+        data.content is string && data.content.size() >= 1 && data.content.size() <= 8000 &&
+        isOptionalString(data, 'subject', 80) &&
+        isOptionalString(data, 'summary', 2000) &&
+        isBoundedStringList(data, 'outline', 15) &&
+        isBoundedStringList(data, 'keyPoints', 15);
+    }
+
+    function isValidAssistantMessage(data, userId) {
+      return data.userId == userId &&
+        data.role in ['user', 'model'] &&
+        data.text is string && data.text.size() >= 1 && data.text.size() <= 8000 &&
+        isOptionalString(data, 'toolActionSummary', 500);
+    }
+
+    function isValidLanguageCode(code) {
+      return code is string && code in ['en', 'zh', 'hi', 'es', 'fr', 'ar', 'bn', 'pt', 'ru', 'ur', 'he', 'de', 'ja'];
+    }
+
+    function isValidPreferences(data, userId) {
+      return data.userId == userId &&
+        data.darkMode is bool &&
+        data.useHebrewRtl is bool &&
+        data.reducedMotion is bool &&
+        data.localFirstOnly is bool &&
+        data.allowCloudAiFallback is bool &&
+        (!('languageCode' in data) || isValidLanguageCode(data.languageCode)) &&
+        isBoundedStringList(data, 'interests', 10);
+    }
+
+    match /users/{userId} {
+      // No profile doc needed directly; all data lives in strictly isolated subcollections.
+      allow read, write: if false;
+
+      match /tasks/{taskId} {
+        allow list: if isOwner(userId);
+        allow get, delete: if isOwner(userId) && isValidId(taskId);
+        allow create: if isOwner(userId) && isValidId(taskId) &&
+          incoming().keys().hasAll(['userId', 'title', 'priority', 'status', 'createdAt', 'updatedAt']) &&
+          incoming().keys().hasOnly(['userId', 'title', 'subject', 'details', 'priority', 'status', 'dueDateLabel', 'sourceLabel', 'suggestedPlan', 'createdAt', 'updatedAt']) &&
+          isValidTimestamp(incoming().createdAt) &&
+          isValidTimestamp(incoming().updatedAt) &&
+          isValidTask(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(taskId) &&
+          isValidTask(incoming(), userId) &&
+          incoming().userId == existing().userId &&
+          incoming().createdAt == existing().createdAt &&
+          isValidTimestamp(incoming().updatedAt) &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['title', 'subject', 'details', 'priority', 'status', 'dueDateLabel', 'sourceLabel', 'suggestedPlan', 'updatedAt']);
+      }
+
+      match /inbox/{itemId} {
+        allow list: if isOwner(userId);
+        allow get, delete: if isOwner(userId) && isValidId(itemId);
+        allow create: if isOwner(userId) && isValidId(itemId) &&
+          incoming().keys().hasAll(['userId', 'sender', 'subject', 'category', 'riskLevel', 'read', 'createdAt', 'updatedAt']) &&
+          incoming().keys().hasOnly(['userId', 'sender', 'senderAddress', 'subject', 'preview', 'category', 'riskLevel', 'reason', 'source', 'read', 'createdAt', 'updatedAt']) &&
+          isValidTimestamp(incoming().createdAt) &&
+          isValidTimestamp(incoming().updatedAt) &&
+          isValidInboxItem(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(itemId) &&
+          isValidInboxItem(incoming(), userId) &&
+          incoming().userId == existing().userId &&
+          incoming().createdAt == existing().createdAt &&
+          isValidTimestamp(incoming().updatedAt) &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['sender', 'senderAddress', 'subject', 'preview', 'category', 'riskLevel', 'reason', 'source', 'read', 'updatedAt']);
+      }
+
+      match /events/{eventId} {
+        allow list: if isOwner(userId);
+        allow get, delete: if isOwner(userId) && isValidId(eventId);
+        allow create: if isOwner(userId) && isValidId(eventId) &&
+          incoming().keys().hasAll(['userId', 'title', 'dateIso', 'category', 'createdAt', 'updatedAt']) &&
+          incoming().keys().hasOnly(['userId', 'title', 'dateIso', 'timeLabel', 'location', 'notes', 'category', 'linkedTaskId', 'createdAt', 'updatedAt']) &&
+          isValidTimestamp(incoming().createdAt) &&
+          isValidTimestamp(incoming().updatedAt) &&
+          isValidCalendarEvent(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(eventId) &&
+          isValidCalendarEvent(incoming(), userId) &&
+          incoming().userId == existing().userId &&
+          incoming().createdAt == existing().createdAt &&
+          isValidTimestamp(incoming().updatedAt) &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['title', 'dateIso', 'timeLabel', 'location', 'notes', 'category', 'linkedTaskId', 'updatedAt']);
+      }
+
+      match /security_scans/{scanId} {
+        allow list: if isOwner(userId);
+        allow get, delete: if isOwner(userId) && isValidId(scanId);
+        allow create: if isOwner(userId) && isValidId(scanId) &&
+          incoming().keys().hasAll(['userId', 'sourceText', 'riskLevel', 'confidenceScore', 'userFeedback', 'createdAt', 'updatedAt']) &&
+          incoming().keys().hasOnly(['userId', 'sourceText', 'sender', 'senderAddress', 'url', 'riskLevel', 'confidenceScore', 'identitySummary', 'contentSummary', 'indicators', 'userFeedback', 'createdAt', 'updatedAt']) &&
+          isValidTimestamp(incoming().createdAt) &&
+          isValidTimestamp(incoming().updatedAt) &&
+          isValidSecurityScan(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(scanId) &&
+          isValidSecurityScan(incoming(), userId) &&
+          incoming().userId == existing().userId &&
+          incoming().createdAt == existing().createdAt &&
+          isValidTimestamp(incoming().updatedAt) &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['userFeedback', 'updatedAt']);
+      }
+
+      match /documents/{docId} {
+        allow list: if isOwner(userId);
+        allow get, delete: if isOwner(userId) && isValidId(docId);
+        allow create: if isOwner(userId) && isValidId(docId) &&
+          incoming().keys().hasAll(['userId', 'title', 'content', 'createdAt', 'updatedAt']) &&
+          incoming().keys().hasOnly(['userId', 'title', 'subject', 'content', 'summary', 'outline', 'keyPoints', 'createdAt', 'updatedAt']) &&
+          isValidTimestamp(incoming().createdAt) &&
+          isValidTimestamp(incoming().updatedAt) &&
+          isValidDocument(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(docId) &&
+          isValidDocument(incoming(), userId) &&
+          incoming().userId == existing().userId &&
+          incoming().createdAt == existing().createdAt &&
+          isValidTimestamp(incoming().updatedAt) &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['title', 'subject', 'content', 'summary', 'outline', 'keyPoints', 'updatedAt']);
+      }
+
+      match /messages/{messageId} {
+        allow list: if isOwner(userId);
+        allow get, delete: if isOwner(userId) && isValidId(messageId);
+        allow create: if isOwner(userId) && isValidId(messageId) &&
+          incoming().keys().hasAll(['userId', 'role', 'text', 'createdAt', 'updatedAt']) &&
+          incoming().keys().hasOnly(['userId', 'role', 'text', 'toolActionSummary', 'createdAt', 'updatedAt']) &&
+          isValidTimestamp(incoming().createdAt) &&
+          isValidTimestamp(incoming().updatedAt) &&
+          isValidAssistantMessage(incoming(), userId);
+        allow update: if false;
+      }
+
+      match /preferences/{prefId} {
+        allow list: if isOwner(userId);
+        allow get, delete: if isOwner(userId) && isValidId(prefId);
+        allow create: if isOwner(userId) && isValidId(prefId) &&
+          incoming().keys().hasAll(['userId', 'darkMode', 'useHebrewRtl', 'reducedMotion', 'localFirstOnly', 'allowCloudAiFallback', 'createdAt', 'updatedAt']) &&
+          incoming().keys().hasOnly(['userId', 'darkMode', 'useHebrewRtl', 'languageCode', 'reducedMotion', 'localFirstOnly', 'allowCloudAiFallback', 'interests', 'createdAt', 'updatedAt']) &&
+          isValidTimestamp(incoming().createdAt) &&
+          isValidTimestamp(incoming().updatedAt) &&
+          isValidPreferences(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(prefId) &&
+          isValidPreferences(incoming(), userId) &&
+          incoming().userId == existing().userId &&
+          incoming().createdAt == existing().createdAt &&
+          isValidTimestamp(incoming().updatedAt) &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['darkMode', 'useHebrewRtl', 'languageCode', 'reducedMotion', 'localFirstOnly', 'allowCloudAiFallback', 'interests', 'updatedAt']);
+      }
+    }
+  }
+}

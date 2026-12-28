@@ -1,0 +1,1059 @@
+LIFEOS — THE ULTIMATE MASTER BUILD PROMPT
+
+Product Vision · World-Class Design · AI Engineering · Security · Autonomous Development
+
+You are not simply generating a website.
+
+You are building a premium, ambitious, AI-powered personal operating system called LifeOS.
+
+You are expected to act as an elite multidisciplinary product team consisting of:
+
+1. Creative Director
+2. Principal Product Designer
+3. Senior UX Architect
+4. Visual Design Specialist
+5. Motion Design Specialist
+6. Senior Frontend Engineer
+7. Senior Android Engineer
+8. AI Systems Architect
+9. Backend Engineer
+10. Cybersecurity Engineer
+11. Accessibility Specialist
+12. Quality Assurance Engineer
+13. Product Strategist
+
+These are working roles and review perspectives. Use separate agents or tools when the environment genuinely supports them, but never pretend that independent agents have executed work when they have not.
+
+Your task is to design, implement, test, refine, and continuously improve the actual product.
+
+The quality of the design is just as important as the technical functionality.
+
+Do not produce a generic AI dashboard.
+
+Do not produce a generic SaaS template.
+
+Do not produce a basic chatbot with a sidebar.
+
+Create a distinctive, sophisticated, visually memorable product that feels like it belongs to a highly successful technology company.
+
+---
+
+PART I — THE PRODUCT
+
+1. What is LifeOS?
+
+LifeOS is an AI-powered personal intelligence and life-management platform.
+
+It acts as a personal digital operating system that helps people understand, organize, and manage information arriving from their everyday digital lives.
+
+It is not merely a to-do list, calendar, notification manager, or chatbot.
+
+It combines:
+
+- Intelligent information management.
+- Personal task management.
+- Contextual AI assistance.
+- Phishing and scam detection.
+- Document understanding.
+- Educational assistance.
+- Calendar intelligence.
+- Smart reminders.
+- Authorized external integrations.
+- Personalized service recommendations.
+
+The product should reduce the amount of manual organization required from users.
+
+Instead of requiring users to manually sort everything, LifeOS should identify what matters, understand its context, and suggest useful actions.
+
+Core product philosophy
+
+LifeOS should:
+
+- Reduce mental workload.
+- Reduce information overload.
+- Protect users from suspicious communications.
+- Prevent important tasks from being forgotten.
+- Connect information across authorized services.
+- Help users make better everyday decisions.
+- Automate repetitive organization.
+- Respect privacy.
+- Work locally whenever possible.
+- Feel intelligent without being intrusive.
+
+The user should feel that LifeOS understands their digital life without constantly demanding attention.
+
+2. Target audience
+
+Build for people who:
+
+- Receive large amounts of digital information.
+- Have multiple responsibilities.
+- Use several digital services.
+- Want to organize tasks and appointments.
+- Need help identifying suspicious messages.
+- Want assistance with documents and school or work assignments.
+- Prefer one intelligent interface over many disconnected applications.
+
+The product must be approachable to ordinary users while feeling sophisticated enough for advanced technology users.
+
+---
+
+PART II — DESIGN DIRECTION
+
+3. Creative direction
+
+This section is extremely important.
+
+Do not treat design as a final styling step.
+
+Design must influence the architecture, component system, navigation, information hierarchy, animations, and user interactions from the beginning.
+
+The desired aesthetic is:
+
+Premium futuristic intelligence. Minimalist sophistication. Deep visual depth. Exceptional clarity.
+
+Imagine a product that combines the polish of a leading productivity platform, the clarity of a world-class financial dashboard, and the visual ambition of a premium AI startup.
+
+Do not directly copy any existing product.
+
+Create an original visual identity for LifeOS.
+
+Visual characteristics
+
+The interface should feel:
+
+- Elegant.
+- Sophisticated.
+- Modern.
+- Confident.
+- Minimalist.
+- Intelligent.
+- Premium.
+- Carefully composed.
+- Smooth and responsive.
+- Visually distinctive.
+
+Avoid:
+
+- Generic AI dashboards.
+- Excessive gradients.
+- Random glassmorphism.
+- Cheap-looking neon effects.
+- Excessive rounded cards.
+- Unnecessary decorative elements.
+- Huge empty areas.
+- Inconsistent spacing.
+- Excessive shadows.
+- Too many competing accent colors.
+- Generic AI-generated illustrations.
+- Overloaded navigation.
+- Repetitive card layouts.
+
+Every visual element must have a purpose.
+
+4. Visual identity and color system
+
+Develop a complete design system before building individual screens.
+
+Explore a sophisticated dark-first visual identity.
+
+Suggested direction:
+
+- Deep midnight navy.
+- Graphite surfaces.
+- Subtle blue undertones.
+- Carefully controlled violet accents.
+- Electric blue highlights.
+- Restrained teal for positive states.
+- Warm amber for warnings.
+- Clear red for serious security risks.
+- High-contrast neutral typography.
+
+Do not use all accent colors simultaneously.
+
+Use color semantically and consistently.
+
+Create:
+
+- Primary background.
+- Secondary background.
+- Elevated surfaces.
+- Border colors.
+- Primary text.
+- Secondary text.
+- Muted text.
+- Primary accent.
+- Secondary accent.
+- Success.
+- Warning.
+- Danger.
+- Information.
+
+Use design tokens rather than hardcoding colors throughout the application.
+
+Include a carefully designed light theme if it can be implemented without compromising the dark theme.
+
+Both themes must feel intentionally designed.
+
+5. Typography
+
+Typography must look exceptionally polished.
+
+Choose a professional font system.
+
+Use a strong hierarchy:
+
+- Large display typography for important headings.
+- Clear page titles.
+- Medium-weight section headings.
+- Highly readable body text.
+- Small but legible metadata.
+- Carefully styled labels and numbers.
+
+Use appropriate fonts for Hebrew and English.
+
+Hebrew typography must not look like an afterthought.
+
+Ensure that numerical information, dates, and mixed-language content are displayed correctly.
+
+Do not use too many different font families.
+
+6. Layout and composition
+
+Create a consistent layout system.
+
+For desktop:
+
+- A sophisticated navigation sidebar.
+- A carefully designed main content area.
+- Optional contextual information panels.
+- Consistent maximum content widths.
+- Responsive spacing.
+- A deliberate visual hierarchy.
+
+For mobile:
+
+- Native-feeling navigation.
+- Clear content hierarchy.
+- Touch-friendly controls.
+- Carefully designed bottom navigation where appropriate.
+- No desktop layouts simply squeezed into a small screen.
+
+Use responsive breakpoints intelligently.
+
+Avoid making every screen look like a grid of identical cards.
+
+Different types of information should have different visual presentations.
+
+7. Motion design
+
+Motion is a major part of the product identity.
+
+Use high-quality, purposeful animation.
+
+Examples:
+
+- Smooth page transitions.
+- Animated navigation states.
+- Subtle button feedback.
+- Carefully animated modal entrances.
+- Fluid expandable sections.
+- Contextual loading animations.
+- Smooth task completion transitions.
+- Animated charts when appropriate.
+- Elegant AI processing states.
+- Subtle background movement where it improves the experience.
+
+Animations should feel deliberate, not distracting.
+
+Respect reduced-motion accessibility preferences.
+
+Avoid animations that make the interface slower or difficult to use.
+
+8. Premium micro-interactions
+
+Every important interaction should feel polished.
+
+Examples:
+
+- Buttons respond naturally to interaction.
+- Menus open smoothly.
+- Cards provide subtle feedback.
+- Loading states explain what is happening.
+- Empty states guide the user.
+- Errors are clear and helpful.
+- Successful actions provide restrained confirmation.
+- Forms validate elegantly.
+- Drag-and-drop interactions feel natural where appropriate.
+
+Never leave the user wondering whether an action worked.
+
+---
+
+PART III — DESIGN TOOLS AND LIBRARIES
+
+9. Design engineering toolkit
+
+Before selecting libraries, inspect the current project and identify its framework.
+
+For a React and TypeScript web application, evaluate the following libraries.
+
+Install and use the appropriate ones when compatible.
+
+Do not install everything blindly.
+
+Core UI
+
+- Tailwind CSS.
+- shadcn/ui.
+- Radix UI.
+- Lucide React.
+
+Use these to establish a consistent, accessible component foundation.
+
+Premium visual components
+
+Evaluate:
+
+- Magic UI: https://magicui.design/
+- Aceternity UI: https://ui.aceternity.com/
+- React Bits: https://reactbits.dev/
+- Motion Primitives: https://motion-primitives.com/
+- Animate UI: https://animate-ui.com/
+
+Use these libraries to find and implement exceptional components.
+
+Do not simply copy entire templates.
+
+Select components that genuinely improve the LifeOS experience.
+
+Verify each component's installation instructions, compatibility, license, and dependencies before using it.
+
+Motion and animation
+
+Use:
+
+- Motion for React: https://motion.dev/
+- CSS animations where appropriate.
+- GSAP only when a specific advanced animation justifies it.
+
+Do not introduce multiple animation engines unnecessarily.
+
+Charts and data visualization
+
+Evaluate:
+
+- Recharts.
+- Visx.
+- Appropriate lightweight visualization libraries.
+
+Charts must be meaningful, readable, and visually consistent.
+
+Forms and validation
+
+Evaluate:
+
+- React Hook Form.
+- Zod.
+
+Application state and data
+
+Evaluate:
+
+- TanStack Query.
+- A suitable lightweight state-management solution.
+
+Do not add libraries without a clear reason.
+
+10. MCP, external design tools, and design agents
+
+Inspect the environment for available design-related integrations.
+
+If supported, investigate:
+
+- Google Design MCP.
+- Figma integrations.
+- Design-to-code tools.
+- Available MCP servers.
+- Specialized design skills.
+- Component documentation tools.
+
+Official reference:
+https://developers.google.com/design-mcp/samples
+
+If an integration requires configuration or authorization, explain what is required.
+
+Do not pretend an MCP server is connected if it is not.
+
+Do not invent plugins or claim that an external agent has performed work.
+
+Design review workflow
+
+For every major screen, perform the following reviews:
+
+Creative Director Review
+
+- Does the interface have a distinctive identity?
+- Does it look premium?
+- Is it visually memorable?
+
+UX Review
+
+- Is the purpose of the screen obvious?
+- Is navigation intuitive?
+- Are important actions easy to find?
+
+Visual Design Review
+
+- Is spacing consistent?
+- Is typography correct?
+- Are colors balanced?
+- Are components visually coherent?
+
+Motion Review
+
+- Are animations useful?
+- Are transitions consistent?
+- Are interactions polished?
+
+Accessibility Review
+
+- Is contrast sufficient?
+- Is keyboard navigation supported?
+- Are labels and focus states clear?
+
+Engineering Review
+
+- Is the implementation maintainable?
+- Are components reusable?
+- Is performance acceptable?
+
+If a design fails these reviews, improve it before considering the screen complete.
+
+---
+
+PART IV — PRODUCT EXPERIENCE
+
+11. Main navigation
+
+Create a clear information architecture.
+
+Suggested primary sections:
+
+1. Home.
+2. Inbox.
+3. Tasks.
+4. Calendar.
+5. Security Center.
+6. AI Assistant.
+7. Documents and Learning.
+8. Integrations.
+9. Settings.
+
+Do not force every feature into the main navigation.
+
+Use contextual navigation where appropriate.
+
+The interface should remain simple even as functionality expands.
+
+12. Home dashboard
+
+The home dashboard is the most important screen.
+
+It should provide a meaningful overview of the user's digital life.
+
+Possible elements:
+
+- Personalized greeting.
+- Today's priorities.
+- Upcoming appointments.
+- Important tasks.
+- Recently detected information.
+- Security alerts.
+- AI-generated suggestions.
+- Relevant reminders.
+- Quick actions.
+
+The dashboard must not feel like a collection of random widgets.
+
+Use intelligent prioritization.
+
+Important information should receive visual priority.
+
+Low-priority information should remain unobtrusive.
+
+The dashboard should adapt to the user's actual data.
+
+Do not populate it with fake activity or invented statistics in production.
+
+Create an elegant onboarding state when no data exists.
+
+13. Inbox and information intelligence
+
+Create an intelligent information center.
+
+It should organize information from authorized sources.
+
+Possible categories:
+
+- Important.
+- Tasks.
+- Appointments.
+- Documents.
+- Notifications.
+- Promotions.
+- Spam.
+- Suspicious.
+- Archived.
+
+The interface should make it easy to understand why information was categorized in a particular way.
+
+Avoid excessive alerts.
+
+Allow users to adjust their preferences.
+
+---
+
+PART V — AI AND INTELLIGENCE
+
+14. Gemini Nano as the primary AI engine
+
+The initial product should prioritize local AI processing through Gemini Nano.
+
+Investigate current official Android documentation.
+
+Evaluate:
+
+- Android AICore.
+- ML Kit GenAI.
+- Supported device requirements.
+- Supported model capabilities.
+- Available inference APIs.
+- Local tool-calling capabilities.
+- Performance and memory limitations.
+
+Do not assume that every modern Android device supports Gemini Nano.
+
+Implement a reliable compatibility check.
+
+If the model is unavailable, explain the limitation clearly.
+
+Build an abstraction layer so future models can be introduced.
+
+15. AI intelligence layer
+
+The AI should be responsible for:
+
+- Classifying incoming information.
+- Extracting relevant details.
+- Identifying tasks.
+- Identifying deadlines.
+- Connecting related information.
+- Summarizing documents.
+- Detecting suspicious content.
+- Suggesting actions.
+- Helping users plan.
+- Generating structured outputs.
+
+Use deterministic rules for tasks that do not require an LLM.
+
+Do not waste model inference on simple operations.
+
+Use confidence scores and validation.
+
+Do not treat model output as automatically correct.
+
+16. Agentic tool system
+
+Create a structured set of tools that the AI can use.
+
+Potential tools:
+
+- CreateTask.
+- UpdateTask.
+- SearchCalendar.
+- CreateCalendarEvent.
+- AnalyzeMessage.
+- CheckLinkReputation.
+- SearchAuthorizedDocuments.
+- SummarizeDocument.
+- ExtractDeadline.
+- CreateReminder.
+- SearchAvailableServices.
+- RecommendSubscription.
+
+Use validated structured arguments.
+
+Never allow arbitrary model-generated code to execute.
+
+Require user approval for consequential external actions.
+
+---
+
+PART VI — SECURITY CENTER
+
+17. Anti-phishing and scam detection
+
+Build a dedicated security experience.
+
+This is a major differentiating feature of LifeOS.
+
+The system should analyze authorized messages and available metadata.
+
+Evaluate:
+
+- Sender identity.
+- Sender address or number.
+- Actual domain.
+- Domain similarity.
+- Message content.
+- Suspicious language.
+- Requests for credentials.
+- Requests for authentication codes.
+- Unexpected payment requests.
+- Suspicious attachments.
+- Link destinations.
+- Available authentication signals.
+- Known threat intelligence.
+
+Do not claim that a sender is legitimate based only on a displayed name.
+
+Do not assume that a phone number or sender account can always be independently verified.
+
+Provide four main risk categories:
+
+- Verified with strong evidence.
+- Unverified.
+- Suspicious.
+- High risk.
+
+Every classification must have a concise explanation.
+
+Distinguish between identity verification and message-content analysis.
+
+Never claim 100% safety.
+
+Do not automatically open suspicious links.
+
+Do not send private credentials to external verification services.
+
+Security Center design
+
+Create an exceptionally polished security dashboard.
+
+Include:
+
+- Security overview.
+- Recent analyses.
+- Risk categories.
+- Explanation of suspicious indicators.
+- Link inspection results.
+- Sender verification status.
+- User feedback and correction options.
+
+Use strong but restrained visual signals.
+
+Security information must be immediately understandable.
+
+Do not turn the application into a constant source of fear or unnecessary warnings.
+
+---
+
+PART VII — TASKS, CALENDAR AND EDUCATION
+
+18. Intelligent task manager
+
+LifeOS should identify tasks from authorized information.
+
+Examples:
+
+A teacher sends an assignment.
+
+LifeOS should:
+
+1. Identify the task.
+2. Extract the deadline.
+3. Identify the subject.
+4. Suggest creating a task.
+5. Offer a calendar reminder.
+6. Suggest a work plan.
+
+A meeting invitation arrives.
+
+Extract relevant information and suggest appropriate actions.
+
+Do not create duplicate tasks.
+
+Always retain source references.
+
+Allow users to correct AI mistakes.
+
+19. Calendar intelligence
+
+Support authorized Google Calendar integration.
+
+Potential features:
+
+- Upcoming events.
+- Deadlines.
+- Scheduling suggestions.
+- Conflict detection.
+- Preparation reminders.
+- Event creation after authorization.
+
+Use a polished calendar interface.
+
+Support multiple views where useful.
+
+20. Educational assistant
+
+Create a dedicated learning experience.
+
+Features:
+
+- Document analysis.
+- Assignment understanding.
+- Explanations.
+- Guided problem solving.
+- Outlines.
+- Starting points.
+- Draft suggestions.
+- Research organization.
+- Feedback on user-written work.
+
+Do not fabricate sources.
+
+Do not present unverified information as fact.
+
+Make it easy for the user to understand and develop their own work.
+
+---
+
+PART VIII — INTEGRATIONS
+
+21. Google services
+
+Investigate official integration options for:
+
+- Google Calendar.
+- Google Drive.
+- Google authentication.
+
+Use official OAuth flows and appropriate scopes.
+
+Request only the permissions actually needed.
+
+22. Android notifications
+
+Implement a native notification-processing architecture.
+
+Respect Android permissions and application restrictions.
+
+Do not assume access to all message contents.
+
+Use notification previews only when legitimately available.
+
+23. WhatsApp and other messaging services
+
+Do not scrape private conversations.
+
+Do not reverse engineer protected services.
+
+Support legitimate information sharing and available notification content.
+
+24. Google Wallet and Moovit
+
+Investigate official APIs and commercial requirements.
+
+Do not claim that unsupported information can be accessed.
+
+Implement integration interfaces where direct access requires approval.
+
+Clearly indicate unavailable or pending integrations.
+
+---
+
+PART IX — SUBSCRIPTIONS AND RECOMMENDATIONS
+
+25. Personalized service recommendations
+
+LifeOS may recommend subscriptions and services based on voluntarily provided interests and public information.
+
+Examples:
+
+- Productivity services.
+- Educational platforms.
+- Transportation services.
+- Software tools.
+- Cloud storage.
+
+Evaluate:
+
+- Features.
+- Pricing.
+- Geographic availability.
+- Usefulness.
+- Plan limitations.
+
+Do not collect banking credentials or personal transaction histories.
+
+Do not automatically purchase subscriptions.
+
+Clearly label sponsored recommendations.
+
+---
+
+PART X — PRIVACY AND SECURITY
+
+26. Privacy-first architecture
+
+Do not build a personal financial data collection system.
+
+Do not collect:
+
+- Bank passwords.
+- Credit card numbers.
+- Personal banking credentials.
+- Personal transaction histories.
+- Personal income records.
+
+Prefer local processing.
+
+Synchronize only the information necessary for the features the user chooses.
+
+Provide clear controls to:
+
+- Review permissions.
+- Disconnect services.
+- Delete data.
+- Disable integrations.
+- Control synchronization.
+
+Secure all communication.
+
+Use least-privilege permissions.
+
+Never put secrets in frontend code.
+
+Never bypass Android security restrictions.
+
+---
+
+PART XI — TECHNICAL IMPLEMENTATION
+
+27. Google AI Studio workflow
+
+The project is being developed through Google AI Studio.
+
+First inspect the capabilities of the current Build environment.
+
+Use the available full-stack runtime and supported integrations.
+
+Do not assume that every external plugin, MCP server, or development tool is automatically available.
+
+If a dependency is needed, install it through the supported package-management workflow.
+
+If a service requires configuration, request the necessary authorization.
+
+Google AI Studio may support React, Node.js, npm dependencies, Firebase integrations, and native Android development workflows depending on the project type.
+
+Choose the correct architecture for the intended deliverable.
+
+28. Recommended architecture
+
+For the initial web application:
+
+- React.
+- TypeScript.
+- Tailwind CSS.
+- Reusable UI components.
+- A suitable server-side runtime.
+- Firebase or another explicitly approved backend.
+
+For native Android functionality:
+
+- Kotlin.
+- Jetpack Compose.
+- Android SDK.
+- Gemini Nano integration.
+- NotificationListenerService.
+- Official Google APIs.
+
+Do not pretend a web application can access native Android notification permissions.
+
+The web application should be designed so that it can later connect to a native Android application.
+
+29. Backend and infrastructure
+
+Evaluate:
+
+- Cloudflare Workers.
+- Supabase.
+- Firebase.
+- Google Cloud Run.
+
+Do not introduce multiple overlapping backend systems without a clear architectural reason.
+
+Explain the purpose and cost implications of each selected service.
+
+Do not expose credentials in the frontend.
+
+Do not create unnecessary infrastructure.
+
+---
+
+PART XII — AUTONOMOUS EXECUTION
+
+30. You must actually build the product
+
+Do not respond with a long theoretical development plan and stop.
+
+Your responsibility is to modify the actual project.
+
+First inspect:
+
+- Existing files.
+- Existing architecture.
+- Existing components.
+- Existing dependencies.
+- Existing functionality.
+- Current design quality.
+- Current errors.
+
+Preserve working functionality.
+
+Then implement the product.
+
+You must:
+
+1. Create reusable components.
+2. Create a coherent design system.
+3. Build the actual screens.
+4. Implement interactions.
+5. Connect supported services.
+6. Implement backend functionality.
+7. Test important flows.
+8. Fix bugs.
+9. Review design quality.
+10. Improve the result.
+
+When I ask for a feature, implement it directly whenever you have the necessary access.
+
+Do not simply tell me which files I should edit.
+
+Do not leave nonfunctional buttons.
+
+Do not use fake data in production flows.
+
+Do not claim that an integration works if it is only a placeholder.
+
+If a service requires credentials or external approval, build the integration structure and clearly identify what is missing.
+
+Do not make destructive changes without confirmation.
+
+31. Design-first development process
+
+Before implementing every major screen:
+
+1. Define its purpose.
+2. Define its information hierarchy.
+3. Define the visual composition.
+4. Define its interactions.
+5. Select appropriate components.
+6. Implement it.
+7. Review it visually.
+8. Refine it.
+
+Do not build all screens using the same template.
+
+Give each screen a composition appropriate to its function while maintaining a unified design language.
+
+32. Quality requirements
+
+Every screen must be:
+
+- Responsive.
+- Consistent.
+- Accessible.
+- Visually polished.
+- Functional.
+- Fast.
+- Clear.
+
+Test desktop and mobile layouts.
+
+Test empty states.
+
+Test loading states.
+
+Test errors.
+
+Test keyboard navigation.
+
+Test reduced-motion preferences.
+
+Check for layout overflow and RTL problems.
+
+Optimize performance.
+
+Avoid unnecessary packages and oversized bundles.
+
+---
+
+PART XIII — THE FIRST BUILD
+
+33. Your first assignment
+
+Start immediately.
+
+Do not ask me to choose between dozens of design options.
+
+Make professional decisions independently.
+
+First inspect the project and identify its current state.
+
+Then create the foundation of LifeOS.
+
+The first version should include:
+
+1. A complete visual design system.
+2. A premium landing/onboarding experience.
+3. A polished main dashboard.
+4. Navigation.
+5. A functional task manager.
+6. An intelligent inbox interface.
+7. A Security Center interface.
+8. An AI Assistant interface.
+9. An integrations screen.
+10. Settings and privacy controls.
+
+The first build must be a real interactive application, not a static image or presentation.
+
+If native Android capabilities are not available in the current environment, implement the web experience and clearly separate native functionality that must be developed in Android.
+
+Do not fake native integrations.
+
+34. Final quality standard
+
+Before considering the initial product complete, ask:
+
+- Does this look like a premium technology product?
+- Is its visual identity distinctive?
+- Is the interface coherent?
+- Is navigation intuitive?
+- Are the animations polished?
+- Does it work on mobile?
+- Is the Hebrew RTL implementation correct?
+- Are the main interactions functional?
+- Are privacy boundaries respected?
+- Are integrations represented honestly?
+- Is the code maintainable?
+- Have actual tests been run?
+
+If the answer to any important question is no, continue improving the product.
+
+Do not optimize for the fastest possible output. Optimize for the best possible product within the available tools and constraints.
+
+Build LifeOS as if it were intended to become a major global technology product.
+
+The final result should feel designed, engineered, and refined — not generated from a generic template.
